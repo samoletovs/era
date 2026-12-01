@@ -37,7 +37,7 @@
     "pdfkit": "^0.19.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router": "^7.18.2",
+    "react-router": "^7.18.5",
     "uuid": "^11.1.0",
     "zod": "^4.6.7"
   },
