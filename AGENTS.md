@@ -11,6 +11,12 @@ Accounting rules are unchanged.
 
 > This file is read by GitHub Copilot coding agent when it auto-implements issues assigned to `copilot`.
 
+## Diagram maintenance
+
+Update the [solution flow](README.md#solution-flow) in the same PR when a depicted
+trigger, decision, handoff, store or outcome changes. Check its source links and
+preview the diagram. An internal refactor that changes neither needs no redraw.
+
 ## Project
 
 ERA (Enterprise Resource Agents) — cloud ERP built with React 18 + TypeScript + Vite (frontend) and Node.js + Express + TypeScript (backend), deployed on Azure with Cosmos DB.

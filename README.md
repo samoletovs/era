@@ -3,6 +3,24 @@
 era is an experimental cloud ERP in which users provide business facts and
 country-specific posting rules determine the accounting treatment.
 
+## Solution flow
+
+Invoice posting looks up a Latvian rule for the document type. If it cannot
+use that rule, it builds the lines in code. Neither path asks a model for amounts.
+
+```mermaid
+flowchart TD
+    Invoice["Submit an invoice for posting"] --> Rule{"Does the LV rule produce journal lines?"}
+    Rule -->|Yes| Check{"Valid, balanced entry?"}
+    Rule -->|No| Builtin["Build debit and credit lines using the fallback"]
+    Builtin --> Check
+    Check -->|Yes| Ledger["Post the entry and update balances"]
+    Check -->|No| Reject["Reject the posting"]
+```
+
+Follow the [invoice service](src/backend/services/invoice.ts) and the
+[ledger checks](src/backend/services/ledger.ts).
+
 ## Research question
 
 era tests the NauroLabs question **"Do we still need apps?"** It asks how far an
