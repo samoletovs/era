@@ -285,7 +285,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 // ─── Key Vault (free tier) ──────────────────────────────────
 
-resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2026-05-15' = {
   name: '${prefix}-kv'
   location: location
   tags: tags
