@@ -95,7 +95,7 @@ resource cosmosContainers 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/co
 
 // ─── Key Vault ──────────────────────────────────────────────
 
-resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2026-05-15' = {
   name: '${prefix}-kv'
   location: location
   tags: tags
