@@ -25,7 +25,7 @@ import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { router } from './api/router.js';
-import { getHealthReport } from './services/health.js';
+import { healthHandler } from './api/health.js';
 import { idempotency } from './middleware/idempotency.js';
 import { errorHandlerMiddleware } from './middleware/error-handler.js';
 
@@ -181,10 +181,7 @@ app.get('/ping', (_req, res) => {
 });
 
 // Health check (no auth) — includes dependency checks
-app.get('/health', async (_req, res) => {
-  const report = await getHealthReport();
-  res.status(report.status === 'healthy' ? 200 : 503).json(report);
-});
+app.get('/health', healthHandler);
 
 // API routes
 app.use('/api', router);
